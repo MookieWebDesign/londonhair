@@ -1,0 +1,1653 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>London Beauty And Hair — Oostende</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&family=Playfair+Display:ital,wght@1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blush: #fce8e8;
+    --petal: #f9d5d5;
+    --rose: #e8a0a0;
+    --deep-rose: #c97878;
+    --cream: #fdf8f4;
+    --white: #ffffff;
+    --sage: #8aab8a;
+    --fern: #6b9a6b;
+    --moss: #4a7a4a;
+    --ink: #1a1a1a;
+    --muted: #888;
+    --light-border: rgba(232,160,160,0.25);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; overflow-x: hidden; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* ===== CURSOR ===== */
+  .cursor {
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    background: var(--deep-rose);
+    position: fixed; top: 0; left: 0;
+    pointer-events: none; z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s, width 0.3s, height 0.3s, background 0.3s;
+    mix-blend-mode: multiply;
+  }
+  .cursor-ring {
+    width: 36px; height: 36px;
+    border: 1.5px solid var(--rose);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none; z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: all 0.18s ease;
+    mix-blend-mode: multiply;
+  }
+  @media (hover: none) { .cursor, .cursor-ring { display: none; } }
+
+  /* ===== NAV ===== */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 22px 48px;
+    transition: background 0.4s, padding 0.4s, backdrop-filter 0.4s;
+  }
+  nav.scrolled {
+    background: rgba(253,248,244,0.88);
+    backdrop-filter: blur(18px);
+    padding: 14px 48px;
+    border-bottom: 1px solid var(--light-border);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink);
+    text-decoration: none;
+    line-height: 1.2;
+  }
+  .nav-logo span { display: block; font-size: 0.6rem; letter-spacing: 0.3em; color: var(--deep-rose); font-family: 'DM Sans', sans-serif; font-weight: 400; }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a {
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink);
+    text-decoration: none;
+    font-weight: 500;
+    position: relative;
+    transition: color 0.3s;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute; bottom: -3px; left: 0; right: 100%;
+    height: 1px; background: var(--deep-rose);
+    transition: right 0.35s cubic-bezier(.4,0,.2,1);
+  }
+  .nav-links a:hover::after { right: 0; }
+  .nav-links a:hover { color: var(--deep-rose); }
+  .nav-cta {
+    background: var(--ink);
+    color: var(--white) !important;
+    padding: 9px 20px;
+    border-radius: 100px;
+    font-size: 0.75rem !important;
+    letter-spacing: 0.14em !important;
+    transition: background 0.3s !important;
+  }
+  .nav-cta:hover { background: var(--deep-rose) !important; }
+  .nav-cta::after { display: none !important; }
+  .nav-hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+  .nav-hamburger span { display: block; width: 24px; height: 1.5px; background: var(--ink); transition: all 0.3s; }
+  @media (max-width: 768px) {
+    nav { padding: 18px 24px; }
+    nav.scrolled { padding: 12px 24px; }
+    .nav-links { display: none; }
+    .nav-hamburger { display: flex; }
+    .mobile-menu {
+      position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+      background: var(--cream);
+      z-index: 99;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 36px;
+      transform: translateX(100%);
+      transition: transform 0.4s cubic-bezier(.4,0,.2,1);
+    }
+    .mobile-menu.open { transform: translateX(0); }
+    .mobile-menu a {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.2rem;
+      font-weight: 300;
+      color: var(--ink);
+      text-decoration: none;
+      letter-spacing: 0.04em;
+    }
+    .mobile-menu a:hover { color: var(--deep-rose); }
+    .mobile-close {
+      position: absolute; top: 24px; right: 24px;
+      font-size: 2rem; cursor: pointer; color: var(--ink);
+      background: none; border: none; line-height: 1;
+    }
+  }
+
+  /* ===== HERO ===== */
+  #hero {
+    min-height: 100svh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+    background: var(--cream);
+  }
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 140px 60px 80px 60px;
+    position: relative; z-index: 2;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(201,120,120,0.1);
+    border: 1px solid var(--light-border);
+    border-radius: 100px;
+    padding: 6px 16px;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--deep-rose);
+    font-weight: 500;
+    margin-bottom: 32px;
+    width: fit-content;
+    animation: fadeSlideUp 0.8s 0.2s both;
+  }
+  .hero-badge::before { content: '●'; font-size: 0.5em; }
+  .hero-headline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    font-weight: 300;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    animation: fadeSlideUp 0.9s 0.35s both;
+  }
+  .hero-headline em {
+    font-style: italic;
+    color: var(--deep-rose);
+    font-weight: 400;
+  }
+  .hero-sub {
+    font-size: 0.95rem;
+    color: var(--muted);
+    margin-top: 24px;
+    max-width: 340px;
+    line-height: 1.7;
+    font-weight: 300;
+    animation: fadeSlideUp 0.9s 0.5s both;
+  }
+  .hero-actions {
+    display: flex; gap: 14px; flex-wrap: wrap;
+    margin-top: 44px;
+    animation: fadeSlideUp 0.9s 0.65s both;
+  }
+  .btn-whatsapp {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 15px 28px;
+    background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+    color: var(--white);
+    border-radius: 100px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: transform 0.3s, box-shadow 0.3s;
+    box-shadow: 0 4px 24px rgba(26,26,26,0.18);
+    position: relative; overflow: hidden;
+  }
+  .btn-whatsapp::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, var(--deep-rose), var(--rose));
+    opacity: 0; transition: opacity 0.4s;
+    border-radius: inherit;
+  }
+  .btn-whatsapp:hover::before { opacity: 1; }
+  .btn-whatsapp:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(201,120,120,0.35); }
+  .btn-whatsapp svg, .btn-whatsapp span { position: relative; z-index: 1; }
+  .btn-ghost {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 14px 28px;
+    border: 1.5px solid var(--rose);
+    border-radius: 100px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--ink);
+    background: transparent;
+    transition: all 0.3s;
+  }
+  .btn-ghost:hover {
+    background: var(--petal);
+    border-color: var(--deep-rose);
+    transform: translateY(-2px);
+  }
+  .hero-right {
+    position: relative; overflow: hidden;
+  }
+  .hero-image-grid {
+    position: absolute; inset: 0;
+    display: grid;
+    grid-template-rows: 1fr 1fr;
+    grid-template-columns: 1fr 1fr;
+    gap: 3px;
+  }
+  .hero-img {
+    overflow: hidden; position: relative;
+  }
+  .hero-img:first-child { grid-column: 1 / -1; }
+  .hero-img-placeholder {
+    width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+    transition: transform 0.7s cubic-bezier(.4,0,.2,1);
+  }
+  .hero-img:hover .hero-img-placeholder { transform: scale(1.06); }
+  .hi-1 { background: linear-gradient(160deg, #e8c8c8 0%, #d4a4a4 60%, #c08888 100%); }
+  .hi-2 { background: linear-gradient(160deg, #c8d4c8 0%, #9ab89a 100%); }
+  .hi-3 { background: linear-gradient(160deg, #f5e8e8 0%, #e8c8c8 100%); }
+  .hero-img-placeholder .label {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.7);
+    font-style: italic;
+  }
+  .hero-float-text {
+    position: absolute; bottom: 40px; left: -20px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 8rem;
+    font-weight: 300;
+    color: rgba(232,160,160,0.12);
+    line-height: 1;
+    pointer-events: none;
+    z-index: 1;
+    animation: float 6s ease-in-out infinite;
+  }
+  .hero-scroll {
+    position: absolute; bottom: 36px; left: 60px;
+    display: flex; align-items: center; gap: 12px;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    z-index: 2;
+    animation: fadeSlideUp 0.9s 1s both;
+  }
+  .hero-scroll::before {
+    content: '';
+    display: block; width: 1px; height: 36px;
+    background: linear-gradient(to bottom, transparent, var(--rose));
+    animation: scrollLine 2s ease-in-out infinite;
+  }
+  .hero-dot {
+    position: absolute;
+    border-radius: 50%;
+    background: var(--petal);
+    opacity: 0.5;
+    animation: float 8s ease-in-out infinite;
+    pointer-events: none;
+  }
+  .hero-dot-1 { width: 120px; height: 120px; top: 15%; left: 5%; animation-delay: 0s; }
+  .hero-dot-2 { width: 60px; height: 60px; top: 70%; left: 42%; animation-delay: -3s; background: rgba(138,171,138,0.25); }
+  @media (max-width: 768px) {
+    #hero { grid-template-columns: 1fr; }
+    .hero-left { padding: 120px 28px 56px; }
+    .hero-right { height: 55svh; order: -1; }
+    .hero-float-text { display: none; }
+    .hero-scroll { left: 28px; }
+    .hero-dot-1 { display: none; }
+  }
+
+  /* ===== MARQUEE ===== */
+  .marquee-strip {
+    background: var(--ink);
+    padding: 14px 0;
+    overflow: hidden;
+    position: relative;
+  }
+  .marquee-track {
+    display: flex; gap: 0;
+    animation: marquee 22s linear infinite;
+    white-space: nowrap;
+  }
+  .marquee-item {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.9rem;
+    font-style: italic;
+    color: rgba(255,255,255,0.75);
+    letter-spacing: 0.15em;
+    padding: 0 48px;
+    flex-shrink: 0;
+  }
+  .marquee-item span { color: var(--rose); margin: 0 12px; }
+
+  /* ===== ABOUT ===== */
+  #about {
+    padding: 120px 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .about-inner {
+    max-width: 1200px; margin: 0 auto;
+    padding: 0 48px;
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 100px;
+    align-items: center;
+  }
+  .about-visuals {
+    position: relative;
+    height: 580px;
+  }
+  .about-card-main {
+    position: absolute;
+    top: 0; left: 0;
+    width: 75%;
+    height: 80%;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 24px 80px rgba(0,0,0,0.1);
+  }
+  .about-card-secondary {
+    position: absolute;
+    bottom: 0; right: 0;
+    width: 58%;
+    height: 55%;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 16px 60px rgba(0,0,0,0.1);
+    border: 4px solid var(--white);
+  }
+  .about-img-ph {
+    width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .aph-1 { background: linear-gradient(135deg, #f0d4d4 0%, #c89494 100%); }
+  .aph-2 { background: linear-gradient(135deg, #c8d8c8 0%, #8aaa8a 100%); }
+  .about-img-ph .label {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    color: rgba(255,255,255,0.65);
+    text-transform: uppercase;
+  }
+  .about-float-pill {
+    position: absolute;
+    top: 40%;
+    left: -28px;
+    background: var(--white);
+    border-radius: 100px;
+    padding: 12px 20px;
+    box-shadow: 0 8px 36px rgba(0,0,0,0.1);
+    display: flex; align-items: center; gap: 10px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--ink);
+    z-index: 3;
+    animation: float 5s ease-in-out infinite;
+  }
+  .about-float-pill .icon { font-size: 1.4rem; }
+  .about-float-stars { color: #d4a830; font-size: 0.7rem; letter-spacing: 1px; display: block; }
+  .about-float-pill2 {
+    position: absolute;
+    bottom: 20%; right: -20px;
+    background: var(--ink);
+    border-radius: 16px;
+    padding: 14px 18px;
+    box-shadow: 0 8px 36px rgba(0,0,0,0.2);
+    color: white;
+    font-size: 0.72rem;
+    z-index: 3;
+    text-align: center;
+    animation: float 7s ease-in-out infinite;
+    animation-delay: -2s;
+  }
+  .about-float-pill2 strong { display: block; font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; font-weight: 300; }
+  .about-text { position: relative; }
+  .section-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--deep-rose);
+    font-weight: 500;
+    margin-bottom: 20px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .section-label::before { content: ''; display: block; width: 28px; height: 1px; background: var(--rose); }
+  .about-headline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 4vw, 3.4rem);
+    font-weight: 300;
+    line-height: 1.15;
+    color: var(--ink);
+    margin-bottom: 28px;
+  }
+  .about-headline em { font-style: italic; color: var(--deep-rose); }
+  .about-body {
+    font-size: 0.95rem;
+    line-height: 1.85;
+    color: #666;
+    font-weight: 300;
+    margin-bottom: 20px;
+  }
+  .about-tags {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    margin-top: 36px;
+  }
+  .about-tag {
+    padding: 7px 16px;
+    border: 1px solid var(--light-border);
+    border-radius: 100px;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    color: var(--deep-rose);
+    background: rgba(232,160,160,0.06);
+  }
+  .about-bg-text {
+    position: absolute;
+    top: -40px; right: -60px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 9rem;
+    font-weight: 300;
+    color: rgba(232,160,160,0.07);
+    line-height: 1;
+    pointer-events: none;
+    z-index: 0;
+  }
+  @media (max-width: 900px) {
+    .about-inner { grid-template-columns: 1fr; gap: 60px; padding: 0 24px; }
+    .about-visuals { height: 380px; }
+    .about-float-pill { left: 0; }
+    .about-float-pill2 { right: 0; }
+  }
+
+  /* ===== SERVICES ===== */
+  #services {
+    padding: 120px 0;
+    background: var(--ink);
+    position: relative;
+    overflow: hidden;
+  }
+  .services-bg-circle {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(232,160,160,0.06);
+    pointer-events: none;
+  }
+  .sbc-1 { width: 600px; height: 600px; top: -200px; right: -200px; }
+  .sbc-2 { width: 400px; height: 400px; bottom: -100px; left: -100px; }
+  .services-inner { max-width: 1200px; margin: 0 auto; padding: 0 48px; }
+  .section-label-light {
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--rose);
+    font-weight: 500;
+    margin-bottom: 20px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .section-label-light::before { content: ''; display: block; width: 28px; height: 1px; background: var(--rose); }
+  .services-headline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 300;
+    color: var(--white);
+    margin-bottom: 16px;
+  }
+  .services-headline em { font-style: italic; color: var(--rose); }
+  .services-note {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.35);
+    margin-bottom: 60px;
+    font-style: italic;
+  }
+  .services-note strong { color: var(--rose); }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 16px;
+  }
+  .service-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 20px;
+    padding: 32px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(.4,0,.2,1);
+    cursor: default;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(232,160,160,0.1), transparent);
+    opacity: 0; transition: opacity 0.4s;
+    border-radius: inherit;
+  }
+  .service-card:hover { border-color: rgba(232,160,160,0.3); transform: translateY(-4px); box-shadow: 0 20px 60px rgba(0,0,0,0.4); }
+  .service-card:hover::before { opacity: 1; }
+  .service-card.featured {
+    background: linear-gradient(135deg, rgba(201,120,120,0.15), rgba(232,160,160,0.08));
+    border-color: rgba(232,160,160,0.25);
+  }
+  .sc-icon {
+    font-size: 2rem; margin-bottom: 20px;
+  }
+  .sc-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 400;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+  .sc-desc {
+    font-size: 0.82rem;
+    color: rgba(255,255,255,0.45);
+    line-height: 1.7;
+    margin-bottom: 24px;
+    font-weight: 300;
+  }
+  .sc-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-weight: 300;
+    color: var(--rose);
+  }
+  .sc-price span { font-size: 0.75rem; color: rgba(255,255,255,0.35); margin-left: 4px; font-family: 'DM Sans', sans-serif; }
+  .sc-badge {
+    position: absolute; top: 16px; right: 16px;
+    background: var(--rose);
+    color: var(--ink);
+    font-size: 0.6rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 100px;
+  }
+  .services-disclaimer {
+    margin-top: 40px;
+    padding: 20px 24px;
+    border: 1px dashed rgba(255,255,255,0.12);
+    border-radius: 12px;
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.35);
+    text-align: center;
+    font-style: italic;
+  }
+  @media (max-width: 768px) {
+    .services-inner { padding: 0 24px; }
+    .services-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ===== WHY ===== */
+  #why {
+    padding: 120px 0;
+    background: var(--blush);
+    position: relative;
+    overflow: hidden;
+  }
+  .why-inner { max-width: 1200px; margin: 0 auto; padding: 0 48px; }
+  .why-top { text-align: center; margin-bottom: 70px; }
+  .why-headline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.4rem, 4.5vw, 3.8rem);
+    font-weight: 300;
+    color: var(--ink);
+  }
+  .why-headline em { font-style: italic; color: var(--deep-rose); }
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+  .why-card {
+    background: var(--white);
+    border-radius: 24px;
+    padding: 44px 40px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(.4,0,.2,1);
+    border: 1px solid transparent;
+  }
+  .why-card:hover { transform: translateY(-6px); box-shadow: 0 24px 80px rgba(201,120,120,0.15); border-color: var(--light-border); }
+  .why-card-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 4.5rem;
+    font-weight: 300;
+    color: rgba(232,160,160,0.2);
+    line-height: 1;
+    margin-bottom: 20px;
+    transition: color 0.4s;
+  }
+  .why-card:hover .why-card-num { color: rgba(201,120,120,0.35); }
+  .why-card-icon { font-size: 2rem; margin-bottom: 14px; }
+  .why-card-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-weight: 400;
+    color: var(--ink);
+    margin-bottom: 12px;
+  }
+  .why-card-body {
+    font-size: 0.88rem;
+    line-height: 1.75;
+    color: #888;
+    font-weight: 300;
+  }
+  .why-card-accent {
+    position: absolute; bottom: 0; left: 0;
+    height: 3px; width: 0;
+    background: linear-gradient(90deg, var(--rose), var(--sage));
+    transition: width 0.5s cubic-bezier(.4,0,.2,1);
+    border-radius: 0 0 0 24px;
+  }
+  .why-card:hover .why-card-accent { width: 100%; }
+  @media (max-width: 768px) {
+    .why-inner { padding: 0 24px; }
+    .why-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ===== GALLERY ===== */
+  #gallery {
+    padding: 120px 0 80px;
+    background: var(--cream);
+    overflow: hidden;
+  }
+  .gallery-inner { max-width: 1200px; margin: 0 auto; padding: 0 48px; }
+  .gallery-top {
+    display: flex; align-items: flex-end; justify-content: space-between;
+    margin-bottom: 50px;
+  }
+  .gallery-headline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 4vw, 3.4rem);
+    font-weight: 300;
+    color: var(--ink);
+    line-height: 1.15;
+  }
+  .gallery-headline em { font-style: italic; color: var(--deep-rose); }
+  .gallery-ig-link {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 1px solid var(--rose);
+    padding-bottom: 2px;
+    transition: color 0.3s, border-color 0.3s;
+    white-space: nowrap;
+  }
+  .gallery-ig-link:hover { color: var(--deep-rose); border-color: var(--deep-rose); }
+  .gallery-mosaic {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: 220px 220px;
+    gap: 10px;
+  }
+  .gallery-item {
+    border-radius: 14px;
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+  }
+  .gallery-item:nth-child(1) { grid-column: 1 / 3; grid-row: 1 / 3; border-radius: 20px; }
+  .gallery-item:nth-child(4) { grid-column: 4; grid-row: 1 / 3; border-radius: 20px; }
+  .gi-ph {
+    width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+    transition: transform 0.6s cubic-bezier(.4,0,.2,1);
+  }
+  .gallery-item:hover .gi-ph { transform: scale(1.08); }
+  .gi-1 { background: linear-gradient(135deg, #e8c4c4 0%, #c89898 100%); }
+  .gi-2 { background: linear-gradient(135deg, #d4c8d4 0%, #b4a4b4 100%); }
+  .gi-3 { background: linear-gradient(135deg, #c8dac8 0%, #94b494 100%); }
+  .gi-4 { background: linear-gradient(135deg, #f4e4e4 0%, #d8b8b8 100%); }
+  .gi-5 { background: linear-gradient(135deg, #e4d4c8 0%, #c4a898 100%); }
+  .gi-ph .label {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    color: rgba(255,255,255,0.65);
+    text-transform: uppercase;
+    position: relative; z-index: 1;
+  }
+  .gi-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(26,26,26,0.6), transparent);
+    opacity: 0; transition: opacity 0.4s;
+    display: flex; align-items: flex-end;
+    padding: 20px;
+  }
+  .gallery-item:hover .gi-overlay { opacity: 1; }
+  .gi-overlay-text {
+    color: var(--white);
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+  @media (max-width: 768px) {
+    .gallery-inner { padding: 0 16px; }
+    .gallery-top { flex-direction: column; align-items: flex-start; gap: 16px; }
+    .gallery-mosaic { grid-template-columns: 1fr 1fr; grid-template-rows: auto; gap: 8px; }
+    .gallery-item:nth-child(1) { grid-column: 1 / 3; grid-row: auto; height: 200px; }
+    .gallery-item:nth-child(4) { grid-column: auto; grid-row: auto; }
+    .gallery-item { height: 160px; }
+  }
+
+  /* ===== REVIEWS ===== */
+  #reviews {
+    padding: 120px 0;
+    background: var(--ink);
+    overflow: hidden;
+    position: relative;
+  }
+  .reviews-inner { max-width: 1200px; margin: 0 auto; padding: 0 48px; }
+  .reviews-top {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 60px;
+  }
+  .reviews-rating-badge {
+    display: flex; align-items: center; gap: 20px;
+  }
+  .rrb-score {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 5rem;
+    font-weight: 300;
+    color: var(--white);
+    line-height: 1;
+  }
+  .rrb-info { display: flex; flex-direction: column; gap: 4px; }
+  .rrb-stars { color: #d4a830; font-size: 1.1rem; letter-spacing: 2px; }
+  .rrb-count { font-size: 0.78rem; color: rgba(255,255,255,0.4); }
+  .reviews-headline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 300;
+    color: var(--white);
+    text-align: right;
+  }
+  .reviews-headline em { font-style: italic; color: var(--rose); }
+  .reviews-slider { position: relative; }
+  .reviews-track {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    transition: transform 0.5s cubic-bezier(.4,0,.2,1);
+  }
+  .review-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 20px;
+    padding: 32px;
+    transition: all 0.3s;
+  }
+  .review-card:hover { border-color: rgba(232,160,160,0.2); background: rgba(255,255,255,0.06); }
+  .rc-stars { color: #d4a830; font-size: 0.8rem; letter-spacing: 2px; margin-bottom: 18px; }
+  .rc-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    font-weight: 300;
+    font-style: italic;
+    color: rgba(255,255,255,0.85);
+    line-height: 1.7;
+    margin-bottom: 24px;
+  }
+  .rc-quote {
+    font-size: 3rem;
+    font-family: 'Cormorant Garamond', serif;
+    color: rgba(232,160,160,0.2);
+    line-height: 1;
+    margin-bottom: 8px;
+    display: block;
+  }
+  .rc-author { display: flex; align-items: center; gap: 12px; }
+  .rc-avatar {
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--white);
+    flex-shrink: 0;
+  }
+  .av-1 { background: linear-gradient(135deg, #c89898, #a47070); }
+  .av-2 { background: linear-gradient(135deg, #98c898, #70a470); }
+  .av-3 { background: linear-gradient(135deg, #9898c8, #7070a4); }
+  .rc-name { font-size: 0.85rem; font-weight: 500; color: rgba(255,255,255,0.8); }
+  .rc-date { font-size: 0.72rem; color: rgba(255,255,255,0.35); }
+  .reviews-nav {
+    display: flex; align-items: center; gap: 12px;
+    margin-top: 40px; justify-content: center;
+  }
+  .rv-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.2);
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+  .rv-dot.active { background: var(--rose); width: 24px; border-radius: 4px; }
+  @media (max-width: 768px) {
+    .reviews-inner { padding: 0 24px; }
+    .reviews-top { flex-direction: column; align-items: flex-start; gap: 20px; }
+    .reviews-headline { text-align: left; }
+    .reviews-track { grid-template-columns: 1fr; }
+  }
+
+  /* ===== BOOKING CTA ===== */
+  #booking {
+    padding: 130px 0;
+    background: linear-gradient(135deg, var(--blush) 0%, #f5e8f5 50%, var(--blush) 100%);
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+  }
+  .booking-bg-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    pointer-events: none;
+  }
+  .bbo-1 { width: 500px; height: 500px; background: rgba(232,160,160,0.2); top: -100px; left: -100px; }
+  .bbo-2 { width: 400px; height: 400px; background: rgba(138,171,138,0.15); bottom: -80px; right: -80px; }
+  .booking-inner { max-width: 700px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
+  .booking-eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--deep-rose);
+    margin-bottom: 24px;
+    font-weight: 500;
+  }
+  .booking-headline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.8rem, 6vw, 5.5rem);
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--ink);
+    margin-bottom: 16px;
+  }
+  .booking-headline em { font-style: italic; color: var(--deep-rose); }
+  .booking-sub {
+    font-size: 0.95rem;
+    color: var(--muted);
+    margin-bottom: 52px;
+    font-weight: 300;
+    line-height: 1.7;
+  }
+  .booking-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+  .btn-cta-wa {
+    display: inline-flex; align-items: center; gap: 12px;
+    padding: 18px 36px;
+    background: linear-gradient(135deg, #1a1a1a, #333);
+    color: var(--white);
+    border-radius: 100px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    box-shadow: 0 8px 40px rgba(26,26,26,0.2);
+    transition: all 0.3s;
+    position: relative; overflow: hidden;
+  }
+  .btn-cta-wa::before {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(135deg, var(--deep-rose), var(--rose));
+    opacity: 0; transition: opacity 0.4s;
+  }
+  .btn-cta-wa:hover::before { opacity: 1; }
+  .btn-cta-wa:hover { transform: translateY(-3px); box-shadow: 0 14px 50px rgba(201,120,120,0.4); }
+  .btn-cta-wa > * { position: relative; z-index: 1; }
+  .btn-cta-call {
+    display: inline-flex; align-items: center; gap: 12px;
+    padding: 17px 36px;
+    background: transparent;
+    border: 2px solid var(--rose);
+    color: var(--ink);
+    border-radius: 100px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.3s;
+  }
+  .btn-cta-call:hover { background: var(--rose); color: var(--white); transform: translateY(-3px); }
+
+  /* ===== CONTACT ===== */
+  #contact {
+    padding: 120px 0;
+    background: var(--cream);
+  }
+  .contact-inner { max-width: 1200px; margin: 0 auto; padding: 0 48px; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; }
+  .contact-info { }
+  .contact-headline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 4vw, 3.2rem);
+    font-weight: 300;
+    color: var(--ink);
+    margin-bottom: 48px;
+    line-height: 1.15;
+  }
+  .contact-headline em { font-style: italic; color: var(--deep-rose); }
+  .contact-items { display: flex; flex-direction: column; gap: 28px; }
+  .contact-item { display: flex; gap: 18px; align-items: flex-start; }
+  .ci-icon {
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    background: var(--blush);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+    transition: background 0.3s;
+  }
+  .contact-item:hover .ci-icon { background: var(--petal); }
+  .ci-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--deep-rose);
+    font-weight: 500;
+    margin-bottom: 4px;
+  }
+  .ci-value {
+    font-size: 0.92rem;
+    color: var(--ink);
+    text-decoration: none;
+    line-height: 1.5;
+    font-weight: 400;
+  }
+  a.ci-value:hover { color: var(--deep-rose); }
+  .contact-hours-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 0;
+    margin-top: 8px;
+  }
+  .ch-row {
+    display: flex; justify-content: space-between;
+    font-size: 0.85rem;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--light-border);
+    grid-column: 1 / -1;
+  }
+  .ch-day { color: var(--ink); font-weight: 400; }
+  .ch-time { color: var(--muted); }
+  .ch-row.closed .ch-time { color: var(--rose); font-style: italic; }
+  .contact-map {
+    background: linear-gradient(135deg, #e8e4f0 0%, #d8d4e8 100%);
+    border-radius: 24px;
+    overflow: hidden;
+    min-height: 420px;
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+    border: 1px solid var(--light-border);
+  }
+  .map-ph {
+    text-align: center;
+  }
+  .map-ph-icon { font-size: 3rem; margin-bottom: 12px; display: block; }
+  .map-ph-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-style: italic;
+    color: rgba(26,26,26,0.5);
+    margin-bottom: 6px;
+  }
+  .map-ph-addr { font-size: 0.8rem; color: rgba(26,26,26,0.4); }
+  .map-open-link {
+    display: inline-block;
+    margin-top: 16px;
+    padding: 10px 22px;
+    background: var(--ink);
+    color: var(--white);
+    border-radius: 100px;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: background 0.3s;
+  }
+  .map-open-link:hover { background: var(--deep-rose); }
+  @media (max-width: 900px) {
+    .contact-inner { grid-template-columns: 1fr; gap: 60px; padding: 0 24px; }
+    .contact-map { min-height: 280px; }
+  }
+
+  /* ===== SOCIAL ===== */
+  #social {
+    padding: 90px 0;
+    background: var(--blush);
+    text-align: center;
+  }
+  .social-inner { max-width: 600px; margin: 0 auto; padding: 0 24px; }
+  .social-headline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 300;
+    color: var(--ink);
+    margin-bottom: 12px;
+  }
+  .social-headline em { font-style: italic; color: var(--deep-rose); }
+  .social-sub {
+    font-size: 0.88rem;
+    color: var(--muted);
+    margin-bottom: 44px;
+    font-weight: 300;
+  }
+  .social-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+  .social-btn {
+    display: inline-flex; align-items: center; gap: 12px;
+    padding: 16px 32px;
+    border-radius: 100px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.3s;
+    position: relative; overflow: hidden;
+  }
+  .social-btn-ig {
+    background: linear-gradient(135deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+    color: var(--white);
+    box-shadow: 0 8px 30px rgba(220,39,67,0.3);
+  }
+  .social-btn-ig:hover { transform: translateY(-3px); box-shadow: 0 14px 44px rgba(220,39,67,0.4); }
+  .social-btn-fb {
+    background: #1877f2;
+    color: var(--white);
+    box-shadow: 0 8px 30px rgba(24,119,242,0.3);
+  }
+  .social-btn-fb:hover { transform: translateY(-3px); box-shadow: 0 14px 44px rgba(24,119,242,0.4); }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: var(--ink);
+    padding: 50px 48px;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 20px;
+  }
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--white);
+  }
+  .footer-logo span { display: block; font-size: 0.6rem; letter-spacing: 0.3em; color: var(--rose); font-family: 'DM Sans', sans-serif; font-weight: 300; margin-top: 2px; }
+  .footer-copy { font-size: 0.75rem; color: rgba(255,255,255,0.3); }
+  .footer-links { display: flex; gap: 24px; }
+  .footer-links a { font-size: 0.75rem; color: rgba(255,255,255,0.4); text-decoration: none; letter-spacing: 0.1em; transition: color 0.3s; }
+  .footer-links a:hover { color: var(--rose); }
+  @media (max-width: 600px) {
+    footer { padding: 40px 24px; flex-direction: column; align-items: center; text-align: center; }
+  }
+
+  /* ===== SCROLL REVEAL ===== */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s cubic-bezier(.4,0,.2,1), transform 0.7s cubic-bezier(.4,0,.2,1);
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  /* ===== KEYFRAMES ===== */
+  @keyframes fadeSlideUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-16px); }
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes scrollLine {
+    0% { transform: scaleY(0); transform-origin: top; }
+    50% { transform: scaleY(1); transform-origin: top; }
+    51% { transform: scaleY(1); transform-origin: bottom; }
+    100% { transform: scaleY(0); transform-origin: bottom; }
+  }
+  @keyframes pulse-ring {
+    0% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+    100% { transform: translate(-50%, -50%) scale(2.5); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Custom Cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" id="mobileClose">✕</button>
+  <a href="#about">Over ons</a>
+  <a href="#services">Behandelingen</a>
+  <a href="#gallery">Gallery</a>
+  <a href="#reviews">Reviews</a>
+  <a href="#contact">Contact</a>
+</div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">London Beauty<span>And Hair — Oostende</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">Over ons</a></li>
+    <li><a href="#services">Behandelingen</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact" class="nav-cta">Boek nu</a></li>
+  </ul>
+  <div class="nav-hamburger" id="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section id="hero">
+  <div class="hero-dot hero-dot-1"></div>
+  <div class="hero-dot hero-dot-2"></div>
+
+  <div class="hero-left">
+    <div class="hero-badge">Oostende's Premium Beauty Studio</div>
+    <h1 class="hero-headline">
+      Luxury Hair.<br>
+      <em>Beauty.</em><br>
+      Confidence.
+    </h1>
+    <p class="hero-sub">Gespecialiseerde beauty & African hair styling in het hart van Oostende. Jouw look, jouw kracht.</p>
+    <div class="hero-actions">
+      <a href="https://wa.me/32470253499" target="_blank" class="btn-whatsapp">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        <span>Boek via WhatsApp</span>
+      </a>
+      <a href="#services" class="btn-ghost">
+        Bekijk behandelingen
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
+      </a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-float-text">LBH</div>
+    <div class="hero-image-grid">
+      <div class="hero-img">
+        <div class="hero-img-placeholder hi-1"><span class="label">African Hair Art</span></div>
+      </div>
+      <div class="hero-img">
+        <div class="hero-img-placeholder hi-2"><span class="label">Beauty Care</span></div>
+      </div>
+      <div class="hero-img">
+        <div class="hero-img-placeholder hi-3"><span class="label">Styling</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-scroll">Scroll</div>
+</section>
+
+<!-- ===== MARQUEE ===== -->
+<div class="marquee-strip">
+  <div class="marquee-track">
+    <span class="marquee-item">Braids <span>✦</span> Box Braids <span>✦</span> Knotless Braids <span>✦</span> Wig Install <span>✦</span> Make-up <span>✦</span> Hair Treatment <span>✦</span> Wash & Styling</span>
+    <span class="marquee-item">Braids <span>✦</span> Box Braids <span>✦</span> Knotless Braids <span>✦</span> Wig Install <span>✦</span> Make-up <span>✦</span> Hair Treatment <span>✦</span> Wash & Styling</span>
+    <span class="marquee-item">Braids <span>✦</span> Box Braids <span>✦</span> Knotless Braids <span>✦</span> Wig Install <span>✦</span> Make-up <span>✦</span> Hair Treatment <span>✦</span> Wash & Styling</span>
+  </div>
+</div>
+
+<!-- ===== ABOUT ===== -->
+<section id="about">
+  <div class="about-inner">
+    <div class="about-visuals reveal">
+      <div class="about-card-main">
+        <div class="about-img-ph aph-1"><span class="label">London Beauty</span></div>
+      </div>
+      <div class="about-card-secondary">
+        <div class="about-img-ph aph-2"><span class="label">Protective Styles</span></div>
+      </div>
+      <div class="about-float-pill">
+        <span class="icon">🌿</span>
+        <div>
+          <span class="about-float-stars">★★★★★</span>
+          <span style="font-size:0.7rem;color:#888;">4.9 / 5 Google</span>
+        </div>
+      </div>
+      <div class="about-float-pill2">
+        <strong>+17</strong>
+        <span style="font-size:0.7rem;color:rgba(255,255,255,0.55);">Tevreden klanten</span>
+      </div>
+    </div>
+
+    <div class="about-text">
+      <div class="about-bg-text">LBH</div>
+      <div class="section-label reveal">Over ons</div>
+      <h2 class="about-headline reveal reveal-delay-1">
+        Where every strand<br>tells a <em>beautiful story</em>
+      </h2>
+      <p class="about-body reveal reveal-delay-2">
+        Bij <strong>London Beauty And Hair</strong> geloven we dat haar meer is dan een kap — het is een uitdrukking van wie je bent. Onze studio in Oostende is een warme, inclusieve ruimte waar vakmanschap centraal staat.
+      </p>
+      <p class="about-body reveal reveal-delay-2">
+        We zijn gespecialiseerd in <strong>African hair styling</strong> en beschermende kapsels die je haar gezond houden én er prachtig uitzien. Van intricate braids tot elegante wig installs — elke stijl wordt met liefde en precisie uitgevoerd.
+      </p>
+      <p class="about-body reveal reveal-delay-3">
+        Of je nu je eerste protective style wilt proberen of een vertrouwde klant bent die elke keer opnieuw wil stralen — wij zorgen dat je de salon verlaat met meer dan een mooi kapsel. Je verlaat ons met <em>zelfvertrouwen</em>.
+      </p>
+      <div class="about-tags reveal reveal-delay-4">
+        <span class="about-tag">African Hair Expert</span>
+        <span class="about-tag">Protective Styles</span>
+        <span class="about-tag">Make-up</span>
+        <span class="about-tag">Hair Treatments</span>
+        <span class="about-tag">Botanical Care</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SERVICES ===== -->
+<section id="services">
+  <div class="services-bg-circle sbc-1"></div>
+  <div class="services-bg-circle sbc-2"></div>
+  <div class="services-inner">
+    <div class="section-label-light reveal">Behandelingen & Tarieven</div>
+    <h2 class="services-headline reveal reveal-delay-1">Our <em>Signature</em><br>Services</h2>
+    <p class="services-note reveal reveal-delay-2"><strong>*Voorbeeldprijzen</strong> — definitieve prijzen worden bepaald in de salon, afhankelijk van haar, lengte en gewenste stijl.</p>
+
+    <div class="services-grid">
+      <div class="service-card featured reveal">
+        <div class="sc-icon">✨</div>
+        <div class="sc-name">Knotless Braids</div>
+        <div class="sc-desc">De meest gevraagde protective style. Zachter op de scalp, natuurlijker resultaat, enorm veelzijdig.</div>
+        <div class="sc-price">vanaf €120 <span>voorbeeldprijs*</span></div>
+        <div class="sc-badge">Populair</div>
+      </div>
+      <div class="service-card reveal reveal-delay-1">
+        <div class="sc-icon">🌿</div>
+        <div class="sc-name">Box Braids</div>
+        <div class="sc-desc">Tijdloze protective style met eindeloze mogelijkheden qua lengte en kleur.</div>
+        <div class="sc-price">vanaf €95 <span>voorbeeldprijs*</span></div>
+      </div>
+      <div class="service-card reveal reveal-delay-2">
+        <div class="sc-icon">🌸</div>
+        <div class="sc-name">Braids</div>
+        <div class="sc-desc">Klassieke vlechttechnieken voor een strakke, verzorgde look die weken meegaat.</div>
+        <div class="sc-price">vanaf €70 <span>voorbeeldprijs*</span></div>
+      </div>
+      <div class="service-card reveal">
+        <div class="sc-icon">👑</div>
+        <div class="sc-name">Wig Install</div>
+        <div class="sc-desc">Professionele plaatsing voor een ondetecteerbaar, naadloos resultaat met finishing touch.</div>
+        <div class="sc-price">vanaf €60 <span>voorbeeldprijs*</span></div>
+      </div>
+      <div class="service-card reveal reveal-delay-1">
+        <div class="sc-icon">💆‍♀️</div>
+        <div class="sc-name">Hair Treatment</div>
+        <div class="sc-desc">Diepvoedende behandelingen om je haar te herstellen, sterker te maken en te laten stralen.</div>
+        <div class="sc-price">vanaf €45 <span>voorbeeldprijs*</span></div>
+      </div>
+      <div class="service-card reveal reveal-delay-2">
+        <div class="sc-icon">🪄</div>
+        <div class="sc-name">Wash & Styling</div>
+        <div class="sc-desc">Wasbeurt, conditioner, blowdry en styling voor een frisse, verzorgde look.</div>
+        <div class="sc-price">vanaf €35 <span>voorbeeldprijs*</span></div>
+      </div>
+      <div class="service-card reveal">
+        <div class="sc-icon">💄</div>
+        <div class="sc-name">Make-up</div>
+        <div class="sc-desc">Professionele make-up voor elke gelegenheid — van dagelijks tot special events en bridal.</div>
+        <div class="sc-price">vanaf €50 <span>voorbeeldprijs*</span></div>
+      </div>
+    </div>
+    <div class="services-disclaimer reveal">
+      * Alle getoonde prijzen zijn indicatieve voorbeeldprijzen. De definitieve prijs wordt bepaald na consultatie in de salon, op basis van haartype, lengte, dikte en gewenste stijl.
+    </div>
+  </div>
+</section>
+
+<!-- ===== WHY ===== -->
+<section id="why">
+  <div class="why-inner">
+    <div class="why-top">
+      <div class="section-label reveal" style="justify-content:center;">Waarom London Beauty</div>
+      <h2 class="why-headline reveal reveal-delay-1">What sets us <em>apart</em></h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-card reveal">
+        <div class="why-card-num">01</div>
+        <div class="why-card-icon">✂️</div>
+        <h3 class="why-card-title">Specialist in African Hair</h3>
+        <p class="why-card-body">Diepgaande kennis van Afro-textuur haar, protective styles en de technieken die specifiek zijn voor Black hair care. Geen compromissen, alleen expertise.</p>
+        <div class="why-card-accent"></div>
+      </div>
+      <div class="why-card reveal reveal-delay-1">
+        <div class="why-card-num">02</div>
+        <div class="why-card-icon">💎</div>
+        <h3 class="why-card-title">Personalized Beauty Care</h3>
+        <p class="why-card-body">Elke klant is uniek. We luisteren, adviseren en creëren looks die passen bij jouw persoonlijkheid, lifestyle en haardoelen — nooit een one-size-fits-all aanpak.</p>
+        <div class="why-card-accent"></div>
+      </div>
+      <div class="why-card reveal reveal-delay-2">
+        <div class="why-card-num">03</div>
+        <div class="why-card-icon">🌹</div>
+        <h3 class="why-card-title">Premium Salon Experience</h3>
+        <p class="why-card-body">Een warme, welkomende sfeer waar je je meteen thuis voelt. Onze studio is ontworpen als een luxe retreatplek — een moment voor jezelf in jouw drukke dag.</p>
+        <div class="why-card-accent"></div>
+      </div>
+      <div class="why-card reveal reveal-delay-3">
+        <div class="why-card-num">04</div>
+        <div class="why-card-icon">🌿</div>
+        <h3 class="why-card-title">Healthy Hair Focus</h3>
+        <p class="why-card-body">We stellen de gezondheid van jouw haar altijd voorop. Protective styles die beschermen en versterken, gecombineerd met kwalitatieve producten voor langdurige resultaten.</p>
+        <div class="why-card-accent"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== GALLERY ===== -->
+<section id="gallery">
+  <div class="gallery-inner">
+    <div class="gallery-top">
+      <div>
+        <div class="section-label reveal">Gallery</div>
+        <h2 class="gallery-headline reveal reveal-delay-1">The Art of<br><em>Beautiful Hair</em></h2>
+      </div>
+      <a href="https://www.instagram.com/londonbeautyandhair/" target="_blank" class="gallery-ig-link reveal">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        @londonbeautyandhair
+      </a>
+    </div>
+    <div class="gallery-mosaic reveal">
+      <div class="gallery-item">
+        <div class="gi-ph gi-1"><span class="label">Knotless Braids</span></div>
+        <div class="gi-overlay"><span class="gi-overlay-text">Knotless Braids</span></div>
+      </div>
+      <div class="gallery-item">
+        <div class="gi-ph gi-2"><span class="label">Box Braids</span></div>
+        <div class="gi-overlay"><span class="gi-overlay-text">Box Braids</span></div>
+      </div>
+      <div class="gallery-item">
+        <div class="gi-ph gi-3"><span class="label">Wig Install</span></div>
+        <div class="gi-overlay"><span class="gi-overlay-text">Wig Install</span></div>
+      </div>
+      <div class="gallery-item">
+        <div class="gi-ph gi-4"><span class="label">Make-up</span></div>
+        <div class="gi-overlay"><span class="gi-overlay-text">Make-up</span></div>
+      </div>
+      <div class="gallery-item">
+        <div class="gi-ph gi-5"><span class="label">Hair Treatment</span></div>
+        <div class="gi-overlay"><span class="gi-overlay-text">Hair Treatment</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== REVIEWS ===== -->
+<section id="reviews">
+  <div class="reviews-inner">
+    <div class="reviews-top reveal">
+      <div class="reviews-rating-badge">
+        <div class="rrb-score">4.9</div>
+        <div class="rrb-info">
+          <div class="rrb-stars">★★★★★</div>
+          <div class="rrb-count">Gebaseerd op 17 Google reviews</div>
+        </div>
+      </div>
+      <h2 class="reviews-headline">What our <em>clients</em><br>are saying</h2>
+    </div>
+
+    <div class="reviews-slider reveal reveal-delay-1">
+      <div class="reviews-track" id="reviewsTrack">
+        <div class="review-card">
+          <span class="rc-quote">"</span>
+          <div class="rc-stars">★★★★★</div>
+          <p class="rc-text">Absolut geweldig! Ze heeft mijn knotless braids perfect gedaan. Ik was zo blij met het resultaat — zo natuurlijk en precies wat ik wilde. Ze luistert goed en werkt met zoveel zorg.</p>
+          <div class="rc-author">
+            <div class="rc-avatar av-1">A</div>
+            <div>
+              <div class="rc-name">Amara D.</div>
+              <div class="rc-date">2 weken geleden</div>
+            </div>
+          </div>
+        </div>
+        <div class="review-card">
+          <span class="rc-quote">"</span>
+          <div class="rc-stars">★★★★★</div>
+          <p class="rc-text">Mijn box braids zijn zo mooi geworden! Super professioneel, vriendelijke sfeer en echt een warme ontvangst. Ik kom zeker terug. London Beauty And Hair is de beste salon in Oostende!</p>
+          <div class="rc-author">
+            <div class="rc-avatar av-2">S</div>
+            <div>
+              <div class="rc-name">Sophie M.</div>
+              <div class="rc-date">1 maand geleden</div>
+            </div>
+          </div>
+        </div>
+        <div class="review-card">
+          <span class="rc-quote">"</span>
+          <div class="rc-stars">★★★★★</div>
+          <p class="rc-text">De wig install was ongelooflijk — je ziet helemaal niets! Ze heeft echt talent en je voelt je welkom van het eerste moment. Aanrader voor iedereen die op zoek is naar quality African hair styling.</p>
+          <div class="rc-author">
+            <div class="rc-avatar av-3">N</div>
+            <div>
+              <div class="rc-name">Nadia K.</div>
+              <div class="rc-date">3 weken geleden</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="reviews-nav">
+      <div class="rv-dot active" onclick="setReview(0)"></div>
+      <div class="rv-dot" onclick="setReview(1)"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== BOOKING CTA ===== -->
+<section id="booking">
+  <div class="booking-bg-orb bbo-1"></div>
+  <div class="booking-bg-orb bbo-2"></div>
+  <div class="booking-inner">
+    <div class="booking-eyebrow reveal">Jouw moment wacht</div>
+    <h2 class="booking-headline reveal reveal-delay-1">Ready for your<br><em>next look?</em></h2>
+    <p class="booking-sub reveal reveal-delay-2">Boek vandaag jouw afspraak en ontdek waarom onze klanten elke keer terugkomen. Premium service, persoonlijke aandacht, onvergetelijke resultaten.</p>
+    <div class="booking-buttons reveal reveal-delay-3">
+      <a href="https://wa.me/32470253499" target="_blank" class="btn-cta-wa">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        <span>WhatsApp afspraak</span>
+      </a>
+      <a href="tel:+32470253499" class="btn-cta-call">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.09 9.81a19.79 19.79 0 01-3.07-8.67A2 2 0 012 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 8.09a16 16 0 006 6l.36-.36a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+        <span>Bel nu</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="contact-info">
+      <div class="section-label reveal">Contact & Locatie</div>
+      <h2 class="contact-headline reveal reveal-delay-1">Kom langs in<br><em>Oostende</em></h2>
+      <div class="contact-items">
+        <div class="contact-item reveal">
+          <div class="ci-icon">📍</div>
+          <div>
+            <div class="ci-label">Adres</div>
+            <span class="ci-value">Torhoutsesteenweg 66<br>8400 Oostende, België</span>
+          </div>
+        </div>
+        <div class="contact-item reveal reveal-delay-1">
+          <div class="ci-icon">📞</div>
+          <div>
+            <div class="ci-label">Telefoon & WhatsApp</div>
+            <a href="tel:+32470253499" class="ci-value">0470 25 34 99</a>
+          </div>
+        </div>
+        <div class="contact-item reveal reveal-delay-2">
+          <div class="ci-icon">✉️</div>
+          <div>
+            <div class="ci-label">E-mail</div>
+            <a href="mailto:jedidahwaithira@gmail.com" class="ci-value">jedidahwaithira@gmail.com</a>
+          </div>
+        </div>
+        <div class="contact-item reveal reveal-delay-3">
+          <div class="ci-icon">🕐</div>
+          <div>
+            <div class="ci-label">Openingstijden</div>
+            <div class="contact-hours-grid">
+              <div class="ch-row"><span class="ch-day">Maandag</span><span class="ch-time closed" style="color:var(--rose);font-style:italic;">Gesloten</span></div>
+              <div class="ch-row"><span class="ch-day">Dinsdag</span><span class="ch-time">10:00 – 17:00</span></div>
+              <div class="ch-row"><span class="ch-day">Woensdag</span><span class="ch-time">10:00 – 17:00</span></div>
+              <div class="ch-row"><span class="ch-day">Donderdag</span><span class="ch-time">10:00 – 17:00</span></div>
+              <div class="ch-row"><span class="ch-day">Vrijdag</span><span class="ch-time">10:00 – 17:00</span></div>
+              <div class="ch-row"><span class="ch-day">Zaterdag</span><span class="ch-time">10:00 – 18:30</span></div>
+              <div class="ch-row"><span class="ch-day">Zondag</span><span class="ch-time" style="color:var(--rose);font-style:italic;">Gesloten</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-map reveal reveal-delay-2">
+      <div class="map-ph">
+        <span class="map-ph-icon">🗺️</span>
+        <div class="map-ph-text">London Beauty And Hair</div>
+        <div class="map-ph-addr">Torhoutsesteenweg 66, 8400 Oostende</div>
+        <a href="https://maps.google.com/?q=Torhoutsesteenweg+66,+8400+Oostende" target="_blank" class="map-open-link">Open in Google Maps</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SOCIAL ===== -->
+<section id="social">
+  <div class="social-inner">
+    <div class="section-label reveal" style="justify-content:center;">Volg ons</div>
+    <h2 class="social-headline reveal reveal-delay-1">Stay <em>inspired</em></h2>
+    <p class="social-sub reveal reveal-delay-2">Volg ons voor de laatste looks, inspiratie en studio-updates.</p>
+    <div class="social-buttons reveal reveal-delay-3">
+      <a href="https://www.instagram.com/londonbeautyandhair/" target="_blank" class="social-btn social-btn-ig">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        Instagram
+      </a>
+      <a href="https://www.facebook.com/jedidah.waithira.50/" target="_blank" class="social-btn social-btn-fb">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+        Facebook
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="footer-logo">London Beauty<span>And Hair — Oostende</span></div>
+  <div class="footer-copy">© 2025 London Beauty And Hair. Alle rechten voorbehouden.</div>
+  <div class="footer-links">
+    <a href="#services">Diensten</a>
+    <a href="#contact">Contact</a>
+    <a href="https://wa.me/32470253499" target="_blank">WhatsApp</a>
+  </div>
+</footer>
+
+<script>
+  // Custom Cursor
+  const cursor = document.getElementById('cursor');
+  const cursorRing = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; cursor.style.left = mx + 'px'; cursor.style.top = my + 'px'; });
+  function animRing() {
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    cursorRing.style.left = rx + 'px';
+    cursorRing.style.top = ry + 'px';
+    requestAnimationFrame(animRing);
+  }
+  animRing();
+  document.querySelectorAll('a, button, .service-card, .why-card, .gallery-item').forEach(el => {
+    el.addEventListener('mouseenter', () => { cursor.style.width = '20px'; cursor.style.height = '20px'; cursorRing.style.width = '54px'; cursorRing.style.height = '54px'; });
+    el.addEventListener('mouseleave', () => { cursor.style.width = '12px'; cursor.style.height = '12px'; cursorRing.style.width = '36px'; cursorRing.style.height = '36px'; });
+  });
+
+  // Nav scroll
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // Mobile menu
+  document.getElementById('hamburger').addEventListener('click', () => document.getElementById('mobileMenu').classList.add('open'));
+  document.getElementById('mobileClose').addEventListener('click', () => document.getElementById('mobileMenu').classList.remove('open'));
+  document.querySelectorAll('.mobile-menu a').forEach(a => a.addEventListener('click', () => document.getElementById('mobileMenu').classList.remove('open')));
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const revealObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  reveals.forEach(el => revealObs.observe(el));
+
+  // Reviews slider (mobile simple toggle)
+  let currentReview = 0;
+  function setReview(idx) {
+    currentReview = idx;
+    const track = document.getElementById('reviewsTrack');
+    const isMobile = window.innerWidth < 768;
+    if (isMobile) {
+      const cards = track.querySelectorAll('.review-card');
+      cards.forEach((c, i) => { c.style.display = i === idx ? 'block' : 'none'; });
+    }
+    document.querySelectorAll('.rv-dot').forEach((d, i) => d.classList.toggle('active', i === idx));
+  }
+  window.addEventListener('resize', () => {
+    if (window.innerWidth >= 768) {
+      document.querySelectorAll('.review-card').forEach(c => c.style.display = '');
+    } else { setReview(currentReview); }
+  });
+</script>
+</body>
+</html>
